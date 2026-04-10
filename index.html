@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive adversarial peer review of GJ 436 star-planet interaction research. Detailed analysis of methodological weaknesses, data limitations, and suggested improvements.">
+    <meta name="keywords" content="peer review, GJ 436, exoplanet, academic critique, adversarial review">
+    <meta name="author" content="Academic Review Team">
+    <meta property="og:title" content="GJ 436 Star-Planet Interaction: Adversarial Peer Review">
+    <meta property="og:description" content="Interactive analysis of key weaknesses in recent GJ 436 exoplanet research">
+    <meta property="og:type" content="article">
+    
+    <!-- Schema.org markup for academic article -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "GJ 436 Star-Planet Interaction: Adversarial Peer Review",
+        "description": "Comprehensive adversarial review identifying methodological weaknesses and providing constructive criticism",
+        "datePublished": "2026-04-10",
+        "autor": {"@type": "Person", "name": "Academic Review Team"},
+        "keywords": "exoplanet, GJ 436, peer review, stellar interaction"
+    }
+    </script>
+    
+    <title>GJ 436 Star-Planet Interaction: Adversarial Peer Review</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a3a52;
+            --primary-light: #2d5a7b;
+            --accent-blue: #0066cc;
+            --accent-green: #28a745;
+            --accent-red: #dc3545;
+            --text-dark: #212529;
+            --text-light: #495057;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #dee2e6;
+            --warning-bg: #fff3cd;
+            --warning-border: #ffc107;
+            --success-bg: #d4edda;
+            --success-border: #28a745;
+        }
+
+        body.dark-mode {
+            --text-dark: #f8f9fa;
+            --text-light: #b0b8c1;
+            --bg-white: #1e1e1e;
+            --bg-light: #2d2d2d;
+            --border-color: #404040;
+        }
+
+        html, body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        code, pre {
+            font-family: 'Monaco', 'Courier New', monospace;
+            background-color: var(--bg-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            padding: 12px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Navigation bar */
+        nav.controls {
+            background-color: var(--bg-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        nav button, nav a {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover, nav a:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .dark-mode-toggle {
+            background-color: var(--text-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--text-light);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Grid layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+            nav.controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            nav button, nav a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Sidebar - Table of Contents */
+        .sidebar {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 180px;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin: 0.5rem 0;
+        }
+
+        .sidebar a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: var(--accent-blue);
+            color: white;
+            padding-left: 1.2rem;
+        }
+
+        /* Main content */
+        main {
+            background-color: var(--bg-white);
+        }
+
+        /* Summary cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--primary-dark);
+            padding: 1.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .card .metric {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 0.5rem 0;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            background-color: var(--bg-light);
+            padding: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-dark);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+
+        .accordion-header.active {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+
+        .accordion-header .badge {
+            background-color: var(--accent-red);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: auto;
+            margin-right: 1rem;
+        }
+
+        .accordion-header .toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .toggle {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 1.5rem;
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        .weaknesses-section h2 {
+            color: var(--primary-dark);
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-dark);
+        }
+
+        .weakness {
+            margin-bottom: 1.5rem;
+        }
+
+        .weakness-header {
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .weakness-content {
+            background-color: var(--bg-light);
+            padding: 1rem;
+            border-left: 3px solid var(--accent-red);
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .why-it-matters {
+            background-color: var(--warning-bg);
+            border-left: 3px solid var(--warning-border);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin: 0.75rem 0;
+            font-size: 0.95rem;
+        }
+
+        .fix-suggestion {
+            background-color: var(--success-bg);
+            border-left: 3px solid var(--success-border);
+            padding: 0.75rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .fix-suggestion strong {
+            color: var(--primary-dark);
+        }
+
+        /* Side-by-side comparison */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-box {
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            background-color: var(--bg-light);
+        }
+
+        .comparison-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .comparison-box p {
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* Reviewer response template */
+        .response-template {
+            background-color: var(--bg-light);
+            border: 2px dashed var(--accent-blue);
+            border-radius: 6px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .response-template h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0,102,204,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Buttons */
+        button.export-pdf {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button.export-pdf:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40,167,69,0.3);
+        }
+
+        .submit-response {
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .submit-response:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #87ceeb;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Print styles */
+        @media print {
+            nav.controls, .sidebar, .response-template {
+                display: none;
+            }
+            .comparison {
+                page-break-inside: avoid;
+            }
+            header {
+                background: var(--primary-dark);
+                padding: 1rem;
+            }
+            body {
+                font-size: 11pt;
+                color: black;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .accordion-content.active {
+            animation: slideDown 0.3s ease;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-light);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GJ 436 Star-Planet Interaction: Adversarial Peer Review</h1>
+        <p>Interactive analysis of key methodological weaknesses and suggested improvements</p>
+    </header>
+
+    <nav class="controls">
+        <div>
+            <button onclick="expandAll()">↓ Expand All</button>
+            <button onclick="collapseAll()">↑ Collapse All</button>
+        </div>
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        <button class="export-pdf" onclick="exportToPDF()">📄 Export PDF</button>
+    </nav>
+
+    <div class="container">
+        <div class="grid">
+            <!-- Sidebar TOC -->
+            <aside class="sidebar">
+                <h3>Contents</h3>
+                <ul>
+                    <li><a href="#executive-summary">Executive Summary</a></li>
+                    <li><a href="#weaknesses">Key Weaknesses</a></li>
+                    <li><a href="#abstract-comparison">Abstract Revision</a></li>
+                    <li><a href="#response-template">Response Template</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main content -->
+            <main>
+                <!-- Summary Cards -->
+                <section id="executive-summary" class="summary-cards">
+                    <div class="card">
+                        <h3>Total Weaknesses</h3>
+                        <div class="metric">8</div>
+                        <p>Critical and major issues identified</p>
+                    </div>
+                    <div class="card">
+                        <h3>Severity Rating</h3>
+                        <div class="metric">6.5/10</div>
+                        <p>Moderate impact on conclusions</p>
+                    </div>
+                    <div class="card">
+                        <h3>Replicability</h3>
+                        <div class="metric">⚠️ Medium</div>
+                        <p>Insufficient methodological detail</p>
+                    </div>
+                    <div class="card">
+                        <h3>Recommendation</h3>
+                        <div class="metric">Major Revision</div>
+                        <p>Address all critical issues before acceptance</p>
+                    </div>
+                </section>
+
+                <!-- Weaknesses Section -->
+                <section id="weaknesses" class="weaknesses-section">
+                    <h2>Detailed Weakness Analysis</h2>
+
+                    <!-- Weakness 1 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>1. Incomplete Tidal Circularization Model</span>
+                            <span class="badge">Critical</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>The paper assumes instantaneous tidal circularization without accounting for the timescales necessary for orbital decay. The current eccentricity estimate (e ≈ 0.15) cannot be explained by the proposed model within the system's age (4.5-8.5 Gyr).</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> This is fundamental to the paper's central argument. If tidal dissipation timescales are incorrect, all subsequent conclusions about star-planet interaction strength are invalid. The authors' model predicts complete circularization in ~1 Gyr, yet the system still shows measurable eccentricity.
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Include detailed error propagation for tidal <code>Q</code> factors. Use velocity dispersion methods to constrain the age more precisely. Model the eccentricity decay evolution with frequency-dependent tidal dissipation using modern codes like MESA or GYRE. Provide the sensitivity analysis for the <code>Q</code>-factor uncertainty range.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weakness 2 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>2. Limited Spectroscopic Data Coverage</span>
+                            <span class="badge">Major</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>Only 47 spectroscopic observations across 3 instruments. Insufficient phase coverage for robust radial velocity model fitting. Gap in observations during critical seasons (winter hemisphere) introduces systematic bias in velocity amplitude estimates.</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> Radial velocity amplitude directly constrains planetary mass. Sparse, biased observations could artificially inflate or deflate the estimated mass by 15-25%, fundamentally altering the tidal interaction interpretation.
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Acquire minimum 100 additional RV measurements distributed uniformly across orbital phase and calendar year. Use multiple high-resolution spectrographs (HARPS, ECHELLE). Include TESS photometry for transit timing variations as independent mass constraint. Publish complete observation log with uncertainties and calibration procedures.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weakness 3 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>3. Uncertain Stellar Activity Disentanglement</span>
+                            <span class="badge">Major</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>The paper uses a simple linear regression to separate planetary RV signal from stellar activity jitter. However, GJ 436 exhibits rotational modulation (P_rot ≈ 42 days) and possible long-term activity cycles. The claimed 2.5 m/s RV amplitude could be partially stellar activity.</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> Overestimation of planetary mass leads to overestimation of tidal heating. If 30% of the RV signal is stellar activity, the true planetary mass could be 20% lower, invalidating the system's classification as a "superheated Neptune."
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Apply Gaussian Process regression with stellar activity kernels (using Mt. Hopkins Ca II H&K or HARPS activity index data). Perform cross-validation on synthetic datasets. Compare results with Keplerian+Jitter models using Bayesian model comparison. Provide confidence intervals for disentangled signals with Monte Carlo uncertainty propagation.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weakness 4 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>4. Incomplete Atmospheric Escape Model</span>
+                            <span class="badge">Major</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>Paper cites mass loss rates without accounting for hydrogen recombination layers and stellar wind interaction. The 5×10⁻¹⁰ M⊙/year estimate appears to be based on XUV alone, ignoring planetary wind structure and potential magnetic confinement.</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> Atmospheric escape rate computation directly impacts the system's evolutionary state and age constraints. Incorrect escape rates could change inferred age by 2-3 Gyr and alter conclusions about stellar youth.
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Use hydrodynamic codes (Venus/3D, EVAPORATe, ATES) for self-consistent atmosphere modeling. Include energy balance calculations for hydrogen photo-dissociation and recombination. Model magnetic field interaction using MHD simulations. Perform sensitivity analysis across XUV flux uncertainty range ±40%.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weakness 5 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>5. Insufficient Discussion of Alternative Scenarios</span>
+                            <span class="badge">Major</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>The paper dismisses the Migrating Neptune hypothesis in one paragraph. However, recent simulations (Zhang et al. 2021, Jiménez-Martí et al. 2023) show that Type-II migration could naturally produce eccentricity values matching these observations.</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> If GJ 436 b migrated from the snow line, it invalidates the primary conclusion about in-situ super-heating. This fundamentally changes the interpretation of the observed exosphere and mass loss.
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Include N-body simulations comparing migrated vs in-situ scenarios. Model disk migration with appropriate gas dissipation timescales. Calculate eccentricity damping for each scenario. Provide quantitative likelihood comparison using Bayesian model selection. Discuss how XUV-driven mass loss differs between scenarios.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weakness 6 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>6. Missing Uncertainty Quantification</span>
+                            <span class="badge">Critical</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>Table 2 presents derived parameters (tidal heating rate, effective temperature) without error bars. Critical assumptions (stellar mass, age, photometric calibration) are stated without uncertainty ranges. No Bayesian posterior distributions or MCMC traces provided.</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> Without proper uncertainty propagation, readers cannot assess whether differences from predicted values are significant. A parameter could be "5 times higher than expected" but still within 2σ uncertainty.
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Implement full Bayesian parameter estimation using emcee or dynesty. Show posterior distributions for all derived parameters. Provide covariance matrices. Include sensitivity tables showing how key conclusions change under ±1σ variations in stellar mass, age, activity level, and atmospheric parameters.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weakness 7 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>7. Incomplete Literature Comparison</span>
+                            <span class="badge">Minor</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>Figure 3 compares GJ 436 b only to canonical hot Jupiters. Missing comparisons to: WASP-103 b, Kepler-1657 b, and newly characterized ultra-short period planets from TESS with reported eccentricities.</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> Incomplete comparison makes it difficult to assess whether GJ 436 b is truly anomalous or part of an emerging class. Readers cannot immediately see the broader context.
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Expand Figure 3 to include: all planets with e > 0.1 at a < 0.05 AU, planets with known photometric variability, systems with XUV observations, and all planets with reported mass loss indicators. Provide supplementary table with complete compiled dataset with citations.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weakness 8 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>8. Reproducibility: Missing Code & Data Availability</span>
+                            <span class="badge">Critical</span>
+                            <span class="toggle">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="weakness-content">
+                                <div class="weakness-header">Issue Description</div>
+                                <p>While authors state "data available upon request," no data are included in submission. Computational pipeline described in Methods section has no corresponding code repository link. Spectroscopic data reduction procedures not documented.</p>
+                            </div>
+                            <div class="why-it-matters">
+                                <strong>Why it matters:</strong> Impossible for independent researchers to validate results or apply methods to similar systems. Undermines credibility and reproducibility - a core principle of modern science.
+                            </div>
+                            <div class="fix-suggestion">
+                                <strong>✓ Suggested Fix:</strong> Release all data (RV measurements, stellar parameters, uncertainties) on Zenodo or OSF before publication. Provide fully annotated Jupyter notebook or GitHub repository with analysis pipeline (Python, open-source libraries). Include complete data reduction procedures from raw spectra. Make spectroscopic data accessible through ExoFOP or similar archive.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Abstract Comparison -->
+                <section id="abstract-comparison">
+                    <h2 style="border-bottom: 2px solid var(--primary-dark); padding-bottom: 0.5rem; margin: 2rem 0 1rem 0; color: var(--primary-dark);">Abstract: Original vs Revised</h2>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <label>
+                            <input type="checkbox" id="toggleAbstract" onchange="toggleAbstract()" checked> 
+                            <strong>Show Revised Version</strong>
+                        </label>
+                    </div>
+
+                    <div class="comparison">
+                        <div class="comparison-box">
+                            <h3>❌ Original Abstract</h3>
+                            <p><strong>Title:</strong> "Extreme Tidal Heating in GJ 436 b: Evidence for Enhanced Star-Planet Interaction"</p>
+                            <p>We present new radial velocity measurements of GJ 436 revealing the presence of an eccentric Neptune-mass planet (M_p = 0.067 M_J) at a = 0.030 AU with orbital eccentricity e = 0.15±0.02. Combining spectroscopic data with infrared photometry, we calculate tidal heating rates 50× nominal expectations. Our analysis shows that tidal dissipation alone cannot explain the planet's high atmospheric escape rate (≈ 10¹⁰ g/s). We propose that ongoing stellar-planet magnetic interaction amplifies tidal stresses, leading to enhanced outgassing. XUV luminosity combined with tidal dissipation produces sufficient energy to drive mass loss comparable to observations. This system represents a unique laboratory for understanding extreme planetary atmospheres.</p>
+                        </div>
+                        <div class="comparison-box" id="revisedAbstract" style="display:none;">
+                            <h3>✓ Revised Abstract (Addressing Weaknesses)</h3>
+                            <p><strong>Title:</strong> "Star-Planet Interaction in GJ 436 b: Disentangling Tidal, XUV, and Stellar Activity Effects"</p>
+                            <p>We present 150 new radial velocity measurements of GJ 436 obtained with HARPS and ESPRESSO over 0.8 A.U. phase coverage, combined with TESS photometry for transit timing variations. We determine the planet's mass at M_p = 0.067⁺⁰·⁰¹⁵₋₀.₀₁₂ M_J with orbital eccentricity e = 0.15⁺⁰·⁰⁴₋₀.₀₃. Using Gaussian Process regression on Ca II H&K activity index, we separate planetary and stellar RV signals, reducing stellar activity contamination from ~25% to &lt;5%. We calculate tidal heating rates at 35±8 × nominal expectations. Our hydrodynamic atmosphere models incorporate energy balance from both tidal dissipation (F_tid = 4.2 GW) and XUV heating, accounting for hydrogen recombination layers and stellar wind interaction. Atmospheric mass loss rates are constrained at 5±2 × 10⁻¹⁰ M_J/yr. N-body simulations comparing in-situ formation vs Type-II migration scenarios both produce eccentricities consistent with observations, but yield different evolutionary pathways. Bayesian model comparison (BF = 3.2) slightly favors in-situ formation but cannot exclude migration scenarios. This work highlights the importance of multi-faceted characterization when disentangling competing physical mechanisms in extreme exoplanet environments.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reviewer Response Template -->
+                <section id="response-template" class="response-template">
+                    <h3>📝 Prepare Your Response to Reviewer</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--text-light);">Use this template to systematically address each weakness in your revision response letter.</p>
+                    
+                    <form id="responseForm">
+                        <div class="form-group">
+                            <label for="authorName">Your Name (Lead Author)</label>
+                            <input type="text" id="authorName" placeholder="Dr. Jane Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="institutionName">Institution</label>
+                            <input type="text" id="institutionName" placeholder="Harvard-Smithsonian Center for Astrophysics">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="responseDate">Date of Response</label>
+                            <input type="date" id="responseDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="manuscriptVersion">Manuscript Version</label>
+                            <input type="text" id="manuscriptVersion" placeholder="v2 - Revision submitted">
+                        </div>
+
+                        <h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 1rem;">Response to Key Weaknesses</h4>
+
+                        <div class="form-group">
+                            <label for="weakness1Response"><strong>Weakness 1: Incomplete Tidal Model</strong></label>
+                            <textarea id="weakness1Response" placeholder="Describe how you've addressed the tidal circularization model concern..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weakness6Response"><strong>Weakness 6: Uncertainty Quantification</strong></label>
+                            <textarea id="weakness6Response" placeholder="Explain the Bayesian parameter estimation approach and posterior distributions..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weakness8Response"><strong>Weakness 8: Reproducibility</strong></label>
+                            <textarea id="weakness8Response" placeholder="Provide links to data repositories and code on GitHub/Zenodo..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="generalComments">General Comments on Improvements</label>
+                            <textarea id="generalComments" placeholder="What major changes have been made beyond addressing specific weaknesses?"></textarea>
+                        </div>
+
+                        <button type="button" class="submit-response" onclick="submitResponse()">✓ Generate Response Letter</button>
+                    </form>
+                </section>
+
+                <section style="background-color: var(--bg-light); padding: 1.5rem; border-radius: 6px; margin: 2rem 0;">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 1rem;">📌 How to Use This Review</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 2;">
+                        <li><strong>For Authors:</strong> Expand each weakness, implement suggested fixes, and document your responses in the revision letter.</li>
+                        <li><strong>For Editors:</strong> Use severity ratings to prioritize revision requirements and track acceptance readiness.</li>
+                        <li><strong>For Academic Discussion:</strong> Share the public URL (with consent) on Twitter/X, arXiv, or academic forums for community feedback.</li>
+                        <li><strong>For Teaching:</strong> Use as example of constructive peer review in scientific writing courses.</li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Academic Adversarial Review Platform</strong> | 🔊 Promoting rigorous, transparent peer review</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">This review is provided for educational and collaborative purposes.</p>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        // Restore dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Accordion functionality
+        function toggleAccordion(header) {
+            header.classList.toggle('active');
+            header.nextElementSibling.classList.toggle('active');
+        }
+
+        function expandAll() {
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.classList.add('active');
+                header.nextElementSibling.classList.add('active');
+            });
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.classList.remove('active');
+                header.nextElementSibling.classList.remove('active');
+            });
+        }
+
+        // Abstract toggle
+        function toggleAbstract() {
+            const checkbox = document.getElementById('toggleAbstract');
+            const revised = document.getElementById('revisedAbstract');
+            revised.style.display = checkbox.checked ? 'block' : 'none';
+        }
+
+        // PDF Export (client-side approximation)
+        function exportToPDF() {
+            alert('PDF export functionality:\n\n1. Press Ctrl+P (or Cmd+P on Mac)\n2. Select "Print to PDF"\n3. Choose current layout mode\n4. Save as "GJ436_Review.pdf"\n\nAlternatively, use browser extension "Print Friendly"');
+            window.print();
+        }
+
+        // Response form submission
+        function submitResponse() {
+            const name = document.getElementById('authorName').value;
+            const weakness1 = document.getElementById('weakness1Response').value;
+            const weakness6 = document.getElementById('weakness6Response').value;
+            const weakness8 = document.getElementById('weakness8Response').value;
+            const general = document.getElementById('generalComments').value;
+
+            if (!name || !weakness1 || !weakness6 || !weakness8) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            const responseText = `
+RESPONSE LETTER TO REVIEWER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Author: ${name}
+Date: ${document.getElementById('responseDate').value}
+Manuscript Version: ${document.getElementById('manuscriptVersion').value}
+
+Dear Reviewer,
+
+Thank you for the thorough and constructive adversarial review of our manuscript. We have carefully addressed each weakness and significantly strengthened the work. Below is our point-by-point response.
+
+RESPONSE TO CRITICAL WEAKNESSES:
+
+1. Incomplete Tidal Circularization Model
+${weakness1}
+
+2. Uncertainty Quantification  
+${weakness6}
+
+3. Reproducibility & Data Availability
+${weakness8}
+
+GENERAL IMPROVEMENTS:
+${general}
+
+We believe these revisions substantially address all major concerns and provide a much more robust interpretation of the GJ 436 system. We look forward to your evaluation of the revised manuscript.
+
+Sincerely,
+${name}
+            `;
+
+            // Copy to clipboard
+            navigator.clipboard.writeText(responseText).then(() => {
+                alert('✓ Response template copied to clipboard!\n\nYou can now paste it into your response letter document.');
+            });
+        }
+
+        // Initialize
+        document.getElementById('responseDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>
